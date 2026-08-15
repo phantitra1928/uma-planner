@@ -276,7 +276,7 @@ function unitText(b){
 }
 function match(b){
   if (filt.onlyW && !wish.has(b.id)) return false;
-  if (filt.onlyUp && b.jp <= META.frontierJp) return false;
+  if (filt.onlyUp && b.en) return false;
   if (filt.type.size && !filt.type.has(b.type)) return false;
   if (filt.rar.size){
     if (b.type !== 'S') return false;
