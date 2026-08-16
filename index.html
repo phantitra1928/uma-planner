@@ -499,14 +499,30 @@ function timelineHTML(pending){
 }
 function importExportHTML(){
   return '<details><summary>บันทึก / กู้คืน Wishlist</summary>'
-    + '<p class="note" style="margin:8px 0 0">คัดลอกโค้ดด้านล่างเก็บไว้ แล้ววางกลับมาแล้วกด “กู้คืน” เมื่อเปิดหน้านี้ใหม่ '
-    + '(ลิงก์บนแถบที่อยู่ก็เก็บ Wishlist ไว้ให้อัตโนมัติ — บุ๊กมาร์กไว้ได้เลย)</p>'
+    + '<p class="note" style="margin:8px 0 0">Wishlist ถูกบันทึกไว้ในเบราว์เซอร์อัตโนมัติด้วย localStorage เพื่อไม่ต้องใช้ URL hash เมื่อแชร์ลิงก์ให้คนอื่น\n'
+    + 'ถ้าต้องการกู้คืนแบบ manual ให้คัดลอกโค้ดด้านล่างแล้ววางกลับมาใช้ได้เช่นกัน</p>'
     + '<textarea id="wcode">'+[...wish].join(',')+'</textarea>'
     + '<button class="ghost" id="wrestore">กู้คืนจากโค้ดนี้</button> '
     + '<button class="ghost" id="wclear">ล้าง Wishlist ทั้งหมด</button></details>';
 }
 
-/* ---------- render all ---------- */
+function persistWishlist(){
+  try {
+    localStorage.setItem('umamusume-wishlist', [...wish].join(','));
+  } catch (e) {}
+}
+function loadWishlist(){
+  try {
+    const raw = localStorage.getItem('umamusume-wishlist');
+    if (raw) {
+      raw.split(',').map(s => s.trim()).filter(Boolean).forEach(id => {
+        if (BANNERS.some(b => b.id === id)) wish.add(id);
+      });
+      return;
+    }
+    loadHash();
+  } catch (e) {}
+}
 function render(){
   renderTiles();
   document.getElementById('paceval').textContent = pace.toFixed(2) + '×';
@@ -519,14 +535,21 @@ function render(){
   if (tab==='list') renderList();
   else if (tab==='cal') renderCal();
   else renderWish();
-  syncHash();
+  persistWishlist();
 }
 function syncHash(){
-  try { history.replaceState(null,'', wish.size ? '#w='+[...wish].join(',') : location.pathname+location.search); } catch(e){}
+  try {
+    const hasOldShare = /^#w=/.test(location.hash);
+    if (hasOldShare) {
+      history.replaceState(null, '', location.pathname + location.search + '#w=' + [...wish].join(','));
+    }
+  } catch (e) {}
 }
 function loadHash(){
   const m = /#w=([\d,]+)/.exec(location.hash);
-  if (m) m[1].split(',').filter(Boolean).forEach(id => wish.add(id));
+  if (m) m[1].split(',').filter(Boolean).forEach(id => {
+    if (BANNERS.some(b => b.id === id)) wish.add(id);
+  });
 }
 
 /* ---------- events ---------- */
@@ -587,6 +610,7 @@ document.getElementById('pace').addEventListener('input', e => { pace = +e.targe
 document.getElementById('fetched').textContent = fmtDate(TODAY);
 document.getElementById('f-rel').textContent = META.released;
 document.getElementById('pace').value = META.pace;
+loadWishlist();
 loadHash();
 document.getElementById('filters').hidden = false;
 render();
