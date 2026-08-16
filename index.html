@@ -38,11 +38,18 @@
   .ghost:hover{background:var(--surface-2);color:var(--text-primary)}
 
   /* stat tiles */
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:18px}
-  .tile{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:13px 15px}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+  .tile{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:13px 15px;min-height:136px}
   .tile .lab{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
   .tile .val{font-size:23px;font-weight:640;margin-top:3px;letter-spacing:-0.02em}
   .tile .note{color:var(--text-secondary);font-size:12px;margin-top:2px}
+  .tile.tile-latest{grid-column:1 / -1;min-height:0;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--border);background:var(--surface-1)}
+  .tile.tile-latest .tile-inner{padding:13px 15px 0}
+  .tile.tile-latest .val{font-size:32px;line-height:1.08;letter-spacing:-0.03em}
+  .tile.tile-latest .note{padding-bottom:10px}
+  .tile-art{display:block;width:100%;aspect-ratio:512/188;object-fit:cover;border-top:1px solid var(--grid);background:var(--surface-2)}
+  .tile-art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:12px 15px 15px;border-top:1px solid var(--grid);background:var(--surface-2)}
+  .tile-art-item{display:block;width:100%;aspect-ratio:512/188;object-fit:cover;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
 
   /* tabs */
   .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:14px;flex-wrap:wrap}
@@ -313,22 +320,36 @@ function renderTiles(){
   const latestLabel = latest.length
     ? latest.map(b => b.u.map(u => u.n).join(', ')).join(' • ')
     : '—';
-  document.getElementById('tiles').innerHTML = [
+
+  const primaryTiles = [
     ['Global ตอนนี้อยู่ที่', fmtMonY(F_JP), 'เทียบกับไทม์ไลน์ JP (ตู้ล่าสุด ' + fmtDate(F_EN) + ')'],
     ['ตามหลัง JP', by + ' ปี ' + bm + ' เดือน', 'ระยะห่างของเนื้อหาสองเซิฟ'],
-    ['ความเร็ว Global', pace.toFixed(2) + '×', 'เดิน ' + pace.toFixed(2) + ' วันของ JP ต่อ 1 วันจริง'],
-    ['ตู้ที่ยังไม่เข้า Global', META.upcoming + ' ตู้', 'ไล่ให้ทัน JP ต้องใช้อีก ~' + Math.round(backlogMonths) + ' เดือน'],
-    ['เข้า Global ล่าสุด', latest.length ? latest.length + ' ตู้' : '—', latest.length ? fmtDate(latest[0].enDate) + ' · ' + latestLabel : 'ยังไม่มีตู้ที่เข้า Global']
-  ].map(t => '<div class="tile"><div class="lab">'+t[0]+'</div><div class="val">'+t[1]+'</div><div class="note">'+t[2]+'</div></div>').join('');
-}
+    ['ตู้ที่ยังไม่เข้า Global', META.upcoming + ' ตู้', 'ไล่ให้ทัน JP ต้องใช้อีก ~' + Math.round(backlogMonths) + ' เดือน']
+  ];
 
-/* ---------- render: list ---------- */
+  const latestGallery = latest.length > 1
+    ? '<div class="tile-art-grid">' + latest.map(b => imgTag(b.id, 'tile-art-item')).join('') + '</div>'
+    : latest.length
+      ? imgTag(latest[0].id, 'tile-art')
+      : '';
+
+  const latestTile = latest.length
+    ? '<div class="tile tile-latest">'
+      + '<div class="tile-inner">'
+      + '<div class="lab">เข้า Global ล่าสุด</div>'
+      + '<div class="val">' + latest.length + ' ตู้</div>'
+      + '<div class="note">' + fmtDate(latest[0].enDate) + ' · ' + latestLabel + '</div>'
+      + '</div>'
+      + latestGallery
+      + '</div>'
+    : '<div class="tile tile-latest"><div class="tile-inner"><div class="lab">เข้า Global ล่าสุด</div><div class="val">—</div><div class="note">ยังไม่มีตู้ที่เข้า Global</div></div></div>';
+
+  document.getElementById('tiles').innerHTML = primaryTiles.map(t => '<div class="tile"><div class="lab">'+t[0]+'</div><div class="val">'+t[1]+'</div><div class="note">'+t[2]+'</div></div>').join('') + latestTile;}
 function unitHTML(b){
   return '<div class="units">' + b.u.map(u => {
     let r = '';
     if (u.r) r = '<span class="rar '+(u.r==='SSR'?'ssr':'')+'">'+u.r+'</span>';
-    const tag = u.r ? (u.s||'') : (u.t||'');
-    return '<div class="unit">'+r+'<span class="nm">'+esc(u.n)+'</span>'+(tag?'<span class="tg">'+esc(tag)+'</span>':'')+'</div>';
+    const tag = u.r ? (u.s||'') : (u.t||'');    return '<div class="unit">'+r+'<span class="nm">'+esc(u.n)+'</span>'+(tag?'<span class="tg">'+esc(tag)+'</span>':'')+'</div>';
   }).join('') + '</div>';
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
