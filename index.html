@@ -13,6 +13,7 @@
     --series-char:#3987e5; --series-sup:#d95926;
     --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b; --ssr:#fab219; --star:#fab219;
     --accent:#3987e5;
+    --pri-must:#d03b3b; --pri-target:#eb6834; --pri-maybe:#fab219; --pri-neutral:#6b6a65;
   }
   :root[data-theme="light"]{
     color-scheme: light;
@@ -21,6 +22,7 @@
     --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10);
     --series-char:#2a78d6; --series-sup:#eb6834;
     --accent:#2a78d6; --ssr:#8a5e00; --star:#c98500;
+    --pri-must:#c1272d; --pri-target:#d85c1c; --pri-maybe:#c98500; --pri-neutral:#8b8982;
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
@@ -98,9 +100,15 @@
   .badge.sup{background:var(--series-sup)}
   .eta{font-size:19px;font-weight:660;letter-spacing:-0.02em;line-height:1.2}
   .eta small{font-size:12px;font-weight:400;color:var(--text-secondary);display:block;letter-spacing:0}
-  .star{position:absolute;top:8px;right:8px;background:rgba(20,20,20,.62);border:0;cursor:pointer;font-size:18px;
-    line-height:1;color:#e8e8e4;padding:2px 6px;border-radius:8px;z-index:2}
+  .star{position:absolute;top:8px;right:8px;background:rgba(20,20,20,.62);border:0;cursor:pointer;
+    color:#e8e8e4;border-radius:8px;z-index:2;transition:color 0.15s ease;
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    font-size:18px;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif}
   .star[aria-pressed="true"]{color:#ffc83d}
+  .star[data-priority="must"]{color:var(--pri-must)}
+  .star[data-priority="target"]{color:var(--pri-target)}
+  .star[data-priority="maybe"]{color:var(--pri-maybe)}
+  .star[data-priority="neutral"]{color:var(--pri-neutral)}
   .star:hover{color:var(--text-primary)}
   .units{display:flex;flex-direction:column;gap:4px}
   .unit{display:flex;gap:7px;align-items:baseline;font-size:13px}
@@ -152,6 +160,45 @@
     border:1px solid var(--border);border-radius:8px;padding:9px;font:inherit;font-size:12px;margin-top:9px}
   footer{color:var(--muted);font-size:12px;margin-top:34px;border-top:1px solid var(--grid);padding-top:14px}
   a{color:var(--accent)}
+  
+  /* priority modal */
+  .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:flex;
+    align-items:center;justify-content:center;z-index:1000;animation:fadeIn 0.15s ease-out}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;
+    min-width:300px;max-width:400px;animation:slideIn 0.2s ease-out}
+  @keyframes slideIn{from{transform:scale(0.95);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal h3{margin:0 0 14px;font-size:16px}
+  .modal .note{color:var(--muted);font-size:12px;margin-bottom:12px}
+  .pri-option{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;
+    border:1px solid var(--border);border-radius:8px;background:var(--surface-2);cursor:pointer;
+    transition:all 0.15s ease}
+  .pri-option:hover{border-color:var(--accent);background:var(--surface-1)}
+  .pri-option:last-child{margin-bottom:0}
+  .pri-dot{width:14px;height:14px;border-radius:4px;flex:0 0 auto}
+  .pri-dot.must{background:var(--pri-must)}
+  .pri-dot.target{background:var(--pri-target)}
+  .pri-dot.maybe{background:var(--pri-maybe)}
+  .pri-dot.neutral{background:var(--pri-neutral)}
+  .pri-label{flex:1}
+  .pri-label strong{display:block;font-size:13px}
+  .pri-label span{display:block;color:var(--text-secondary);font-size:11px}
+  .pri-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+    padding:3px 8px;border-radius:5px;letter-spacing:.02em}
+  .pri-badge.must{background:color-mix(in srgb,var(--pri-must) 20%,transparent);color:var(--pri-must)}
+  .pri-badge.target{background:color-mix(in srgb,var(--pri-target) 20%,transparent);color:var(--pri-target)}
+  .pri-badge.maybe{background:color-mix(in srgb,var(--pri-maybe) 20%,transparent);color:var(--pri-maybe)}
+  .pri-badge.neutral{background:color-mix(in srgb,var(--pri-neutral) 20%,transparent);color:var(--pri-neutral)}
+  .modal-buttons{display:flex;gap:8px;margin-top:14px}
+  .modal-btn{flex:1;padding:8px 12px;border:1px solid var(--border);background:var(--surface-2);
+    color:var(--text-primary);border-radius:8px;font:inherit;font-size:13px;font-weight:560;cursor:pointer}
+  .modal-btn:hover{background:var(--surface-1);border-color:var(--accent)}
+  .modal-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .modal-btn.primary:hover{background:color-mix(in srgb,var(--accent) 90%,#000)}
+  
+  /* wishlist priority column */
+  .pri-col{display:flex;align-items:center;gap:8px}
+  
   /* wishlist timeline chart */
   .tl{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;overflow-x:auto}
   .tl svg{display:block;min-width:560px;width:100%}
@@ -242,9 +289,16 @@ const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','ม�
 const TH_MF = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
 let pace = META.pace;
-const wish = new Set();
+const wish = new Map(); // Changed from Set to Map to store priorities
+const wishPriorities = { // Define priority data
+  must: { label: 'Must Pull', en: 'ต้องได้', desc: 'ตู้ที่จำเป็นต้องดึง' },
+  target: { label: 'Target', en: 'อยากได้', desc: 'ตู้ที่เป็นเป้าหมายหลัก' },
+  maybe: { label: 'Maybe', en: 'อยากได้ แต่ดูก่อน', desc: 'ตู้ที่อยากได้แต่ไม่เร่ง' },
+  neutral: { label: 'Neutral', en: 'ไม่ขนาดนั้น', desc: 'ตู้ที่อยากได้แต่ไม่ขนาดนั้น' }
+};
 const filt = { q:'', type:new Set(), rar:new Set(), stat:new Set(), onlyUp:true, onlyW:false, sort:'soon' };
 let tab = 'list';
+let priorityModal = null;
 
 /* ---------- prediction ---------- */
 function predict(b, p){
@@ -368,8 +422,11 @@ function renderList(){
 function cardHTML(b){
   const p = predict(b), m = monthsFrom(p.date), [cls,clab] = conf(m);
   const w = wish.has(b.id);
+  const pri = wish.get(b.id);
+  let priAttr = '';
+  if (w) priAttr = ' data-priority="' + pri + '"';
   return '<article class="card'+(b.type==='S'?' sup':'')+(w?' wished':'')+(p.actual?' past':'')+'">'
-    + '<button class="star" data-id="'+b.id+'" aria-pressed="'+w+'" title="เพิ่ม/เอาออกจาก Wishlist">'+(w?'★':'☆')+'</button>'
+    + '<button class="star" data-id="'+b.id+'" aria-pressed="'+w+'" title="เพิ่ม/เอาออกจาก Wishlist"'+priAttr+'>'+(w?'★':'☆')+'</button>'
     + '<figure class="thumb">'+imgTag(b.id)+'</figure>'
     + '<div class="cbody">'
     + '<div class="chead"><span class="badge'+(b.type==='S'?' sup':'')+'">'+(b.type==='C'?'CHARACTER':'SUPPORT')+'</span></div>'
@@ -424,7 +481,7 @@ function renderCal(){
 function renderWish(){
   document.getElementById('cnt-wish').textContent = wish.size ? '(' + wish.size + ')' : '';
   const el = document.getElementById('panel-wish');
-  const items = BANNERS.filter(b => wish.has(b.id)).map(b => ({b, p:predict(b)}))
+  const items = BANNERS.filter(b => wish.has(b.id)).map(b => ({b, p:predict(b), pri:wish.get(b.id)}))
     .sort((a,b) => a.p.date - b.p.date);
   if (!items.length){
     el.innerHTML = '<div class="empty">ยังไม่มีตู้ใน Wishlist<br><span class="note">กดรูปดาว ☆ ที่มุมขวาบนของการ์ดในแท็บ “รายการตู้กาชา” เพื่อเพิ่ม</span></div>'
@@ -444,17 +501,18 @@ function renderWish(){
   }
   html += timelineHTML(pending);
   html += '<div class="tblwrap"><table><thead><tr>'
-    + '<th></th><th>ตู้กาชา</th><th>ประเภท</th><th>วันที่ JP</th><th>คาดว่าเข้า Global</th><th>อีกกี่เดือน</th><th>ความแม่น</th><th></th>'
+    + '<th></th><th>ตู้กาชา</th><th>ประเภท</th><th>คาดว่าเข้า Global</th><th>อีกกี่เดือน</th><th>ความแม่น</th><th>ความสำคัญ</th><th></th>'
     + '</tr></thead><tbody>'
-    + items.map(({b,p}) => {
+    + items.map(({b,p,pri}) => {
         const m = monthsFrom(p.date), [cls,clab] = conf(m);
+        const priLabel = pri ? (wishPriorities[pri].en || pri) : '—';
         return '<tr><td>'+imgTag(b.id,'wthumb')+'</td><td><strong>'+esc(b.u.map(u=>u.n).join(', '))+'</strong><br><span class="note">'
           + esc(b.u.map(u => u.r ? u.r+' '+(u.s||'') : (u.t||'')).join(' · ')) + '</span></td>'
           + '<td>'+(b.type==='C'?'Character':'Support')+'</td>'
-          + '<td class="num">'+fmtDate(d(b.jp))+'</td>'
           + '<td class="num">'+(p.actual ? '<span class="relnow">เข้าแล้ว '+fmtDate(p.date)+'</span>' : bandText(b))+'</td>'
           + '<td class="num">'+(p.actual ? '—' : etaText(m).replace('อีก ~',''))+'</td>'
           + '<td>'+(p.actual ? '—' : '<span class="conf"><span class="dot '+cls+'"></span>'+clab+'</span>')+'</td>'
+          + '<td><span class="pri-badge '+(pri||'neutral')+'" data-bid="'+b.id+'" style="cursor:pointer">'+priLabel+'</span></td>'
           + '<td><button class="ghost" data-rm="'+b.id+'">เอาออก</button></td></tr>';
       }).join('')
     + '</tbody></table></div>';
@@ -482,7 +540,13 @@ function timelineHTML(pending){
     const y = padT + i*rowH + rowH/2;
     const px = x(it.p.date.getTime());
     const lo = x(predict(it.b, pace*1.08).date.getTime()), hi = x(predict(it.b, pace*0.92).date.getTime());
-    const col = it.b.type==='S' ? 'var(--series-sup)' : 'var(--series-char)';
+    // Use priority color, or fallback to type color
+    let col;
+    if (it.pri === 'must') col = 'var(--pri-must)';
+    else if (it.pri === 'target') col = 'var(--pri-target)';
+    else if (it.pri === 'maybe') col = 'var(--pri-maybe)';
+    else if (it.pri === 'neutral') col = 'var(--pri-neutral)';
+    else col = it.b.type==='S' ? 'var(--series-sup)' : 'var(--series-char)';
     const lbl = it.b.u.map(u=>u.n).join(', ');
     const short = lbl.length > 26 ? lbl.slice(0,25)+'…' : lbl;
     return '<text x="'+(padL-10)+'" y="'+(y+4)+'" fill="var(--text-secondary)" font-size="11.5" text-anchor="end">'+esc(short)+'</text>'
@@ -508,15 +572,19 @@ function importExportHTML(){
 
 function persistWishlist(){
   try {
-    localStorage.setItem('umamusume-wishlist', [...wish].join(','));
+    const data = [...wish].map(([id, pri]) => pri ? `${id}:${pri}` : id).join(',');
+    localStorage.setItem('umamusume-wishlist', data);
   } catch (e) {}
 }
 function loadWishlist(){
   try {
     const raw = localStorage.getItem('umamusume-wishlist');
     if (raw) {
-      raw.split(',').map(s => s.trim()).filter(Boolean).forEach(id => {
-        if (BANNERS.some(b => b.id === id)) wish.add(id);
+      raw.split(',').map(s => s.trim()).filter(Boolean).forEach(entry => {
+        const [id, pri] = entry.split(':');
+        if (BANNERS.some(b => b.id === id)) {
+          wish.set(id, pri || 'neutral');
+        }
       });
       return;
     }
@@ -546,18 +614,81 @@ function syncHash(){
   } catch (e) {}
 }
 function loadHash(){
-  const m = /#w=([\d,]+)/.exec(location.hash);
-  if (m) m[1].split(',').filter(Boolean).forEach(id => {
-    if (BANNERS.some(b => b.id === id)) wish.add(id);
+  const m = /#w=([\d,a-z:]+)/.exec(location.hash);
+  if (m) m[1].split(',').filter(Boolean).forEach(entry => {
+    const [id, pri] = entry.split(':');
+    if (BANNERS.some(b => b.id === id)) {
+      wish.set(id, pri || 'neutral');
+    }
+  });
+}
+
+/* ---------- priority modal ---------- */
+function showPriorityModal(id){
+  const b = BANNERS.find(x => x.id === id);
+  if (!b) return;
+  
+  const isNew = !wish.has(id);
+  const banner = b.u.map(u => u.n).join(', ');
+  let html = '<div class="modal-overlay" id="priModal">'
+    + '<div class="modal">'
+    + '<h3>เลือกความสำคัญ</h3>'
+    + '<div class="note">'+esc(banner)+'</div>'
+    + '<div class="pri-option" data-pri="must"><span class="pri-dot must"></span>'
+    + '<div class="pri-label"><strong>Must Pull</strong><span>ต้องได้</span></div></div>'
+    + '<div class="pri-option" data-pri="target"><span class="pri-dot target"></span>'
+    + '<div class="pri-label"><strong>Target</strong><span>อยากได้</span></div></div>'
+    + '<div class="pri-option" data-pri="maybe"><span class="pri-dot maybe"></span>'
+    + '<div class="pri-label"><strong>Maybe</strong><span>อยากได้ แต่ดูก่อน</span></div></div>'
+    + '<div class="pri-option" data-pri="neutral"><span class="pri-dot neutral"></span>'
+    + '<div class="pri-label"><strong>Neutral</strong><span>ไม่ขนาดนั้น</span></div></div>'
+    + '<div class="modal-buttons">'
+    + '<button class="modal-btn" id="priCancel">ยกเลิก</button>'
+    + (isNew ? '' : '<button class="modal-btn" id="priRemove">เอาออก Wishlist</button>')
+    + '</div></div></div>';
+  
+  document.body.insertAdjacentHTML('beforeend', html);
+  const modal = document.getElementById('priModal');
+  
+  modal.querySelectorAll('.pri-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const pri = opt.dataset.pri;
+      wish.set(id, pri);
+      modal.remove();
+      render();
+    });
+  });
+  
+  document.getElementById('priCancel').addEventListener('click', () => {
+    modal.remove();
+  });
+  
+  const removeBtn = document.getElementById('priRemove');
+  if (removeBtn) {
+    removeBtn.addEventListener('click', () => {
+      wish.delete(id);
+      modal.remove();
+      render();
+    });
+  }
+  
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.remove();
   });
 }
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const star = e.target.closest('.star');
-  if (star){ const id = star.dataset.id; wish.has(id) ? wish.delete(id) : wish.add(id); render(); return; }
+  if (star){ 
+    const id = star.dataset.id;
+    showPriorityModal(id);
+    return;
+  }
   const rm = e.target.closest('[data-rm]');
   if (rm){ wish.delete(rm.dataset.rm); render(); return; }
+  const priBadge = e.target.closest('[data-bid]');
+  if (priBadge){ showPriorityModal(priBadge.dataset.bid); return; }
   const chip = e.target.closest('.chip[data-f]');
   if (chip){
     const s = filt[chip.dataset.f], v = chip.dataset.v;
@@ -587,7 +718,13 @@ document.addEventListener('click', e => {
   }
   if (e.target.id === 'wrestore'){
     const v = document.getElementById('wcode').value.split(',').map(s=>s.trim()).filter(Boolean);
-    wish.clear(); v.forEach(x => { if (BANNERS.some(b=>b.id===x)) wish.add(x); }); render(); return;
+    wish.clear(); 
+    v.forEach(entry => { 
+      const [id, pri] = entry.split(':');
+      if (BANNERS.some(b=>b.id===id)) wish.set(id, pri || 'neutral'); 
+    }); 
+    render(); 
+    return;
   }
   if (e.target.id === 'wclear'){ wish.clear(); render(); return; }
   if (e.target.id === 'imgtog'){
