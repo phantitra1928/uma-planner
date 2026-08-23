@@ -482,4 +482,10 @@ document.getElementById('pace').value = META.pace;
 loadWishlist();
 loadHash();
 document.getElementById('filters').hidden = false;
+
+const backtop = document.getElementById('backtop');
+window.addEventListener('scroll', () => {
+  backtop.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+backtop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 render();
