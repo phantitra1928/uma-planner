@@ -203,8 +203,7 @@ function renderWish(){
   const items = BANNERS.filter(b => wish.has(b.id)).map(b => ({b, p:predict(b), pri:wish.get(b.id)}))
     .sort((a,b) => a.p.date - b.p.date);
   if (!items.length){
-    el.innerHTML = '<div class="empty">ยังไม่มีตู้ใน Wishlist<br><span class="note">กดรูปดาว ☆ ที่มุมขวาบนของการ์ดในแท็บ “รายการตู้กาชา” เพื่อเพิ่ม</span></div>'
-      + importExportHTML();
+    el.innerHTML = '<div class="empty">ยังไม่มีตู้ใน Wishlist<br><span class="note">กดรูปดาว ☆ ที่มุมขวาบนของการ์ดในแท็บ “รายการตู้กาชา” เพื่อเพิ่ม</span></div>';
     return;
   }
   const pending = items.filter(x => !x.p.actual);
@@ -235,7 +234,6 @@ function renderWish(){
           + '<td><button class="ghost" data-rm="'+b.id+'">เอาออก</button></td></tr>';
       }).join('')
     + '</tbody></table></div>';
-  html += importExportHTML();
   el.innerHTML = html;
 }
 function timelineHTML(pending){
@@ -280,13 +278,17 @@ function timelineHTML(pending){
     + '<text x="'+(x(t0)+5)+'" y="'+(H-padB+15)+'" fill="var(--accent)" font-size="11">วันนี้</text>'
     + marks + '</svg></div>';
 }
-function importExportHTML(){
-  return '<details><summary>บันทึก / กู้คืน Wishlist</summary>'
-    + '<p class="note" style="margin:8px 0 0">Wishlist ถูกบันทึกไว้ในเบราว์เซอร์อัตโนมัติด้วย localStorage เพื่อไม่ต้องใช้ URL hash เมื่อแชร์ลิงก์ให้คนอื่น\n'
+function renderBackup(){
+  const el = document.getElementById('panel-backup');
+  el.innerHTML = '<div class="box">'
+    + '<p class="note" style="margin:0">Wishlist ถูกบันทึกไว้ในเบราว์เซอร์อัตโนมัติด้วย localStorage เพื่อไม่ต้องใช้ URL hash เมื่อแชร์ลิงก์ให้คนอื่น\n'
     + 'ถ้าต้องการกู้คืนแบบ manual ให้คัดลอกโค้ดด้านล่างแล้ววางกลับมาใช้ได้เช่นกัน</p>'
-    + '<textarea id="wcode">'+[...wish].join(',')+'</textarea>'
-    + '<button class="ghost" id="wrestore">กู้คืนจากโค้ดนี้</button> '
-    + '<button class="ghost" id="wclear">ล้าง Wishlist ทั้งหมด</button></details>';
+    + '<div class="code-wrap"><textarea id="wcode">'+[...wish].map(([id,pri]) => pri ? id+':'+pri : id).join(',')+'</textarea>'
+    + '<button class="ghost copy-btn" id="wcopy" title="คัดลอกโค้ด" aria-label="คัดลอกโค้ด Wishlist">📋</button></div>'
+    + '<div class="btn-row">'
+    + '<button class="ghost" id="wrestore">กู้คืนจากโค้ดนี้</button>'
+    + '<button class="ghost danger" id="wclear">ล้าง Wishlist ทั้งหมด</button>'
+    + '</div></div>';
 }
 
 function persistWishlist(){
@@ -321,6 +323,7 @@ function render(){
   document.getElementById('cnt-wish').textContent = wish.size ? '(' + wish.size + ')' : '';
   if (tab==='list') renderList();
   else if (tab==='cal') renderCal();
+  else if (tab==='backup') renderBackup();
   else renderWish();
   persistWishlist();
 }
@@ -422,7 +425,8 @@ document.addEventListener('click', e => {
     document.getElementById('panel-list').hidden = tab!=='list';
     document.getElementById('panel-cal').hidden  = tab!=='cal';
     document.getElementById('panel-wish').hidden = tab!=='wish';
-    document.getElementById('filters').hidden = tab==='wish';
+    document.getElementById('panel-backup').hidden = tab!=='backup';
+    document.getElementById('filters').hidden = tab==='wish' || tab==='backup';
     render(); return;
   }
   if (e.target.id === 'only-up'){ filt.onlyUp = !filt.onlyUp; e.target.setAttribute('aria-pressed', filt.onlyUp); render(); return; }
@@ -446,6 +450,15 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.id === 'wclear'){ wish.clear(); render(); return; }
+  if (e.target.id === 'wcopy'){
+    const btn = e.target, code = document.getElementById('wcode').value;
+    navigator.clipboard.writeText(code).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = '✅';
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    });
+    return;
+  }
   if (e.target.id === 'imgtog'){
     const off = document.body.classList.toggle('noimg');
     e.target.setAttribute('aria-pressed', String(!off));
