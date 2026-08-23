@@ -1,16 +1,16 @@
 const DATA = {
   "meta": {
-    "frontierJp": "2022-09-20",
-    "frontierEn": "2026-08-13",
-    "pace": 1.3874,
+    "frontierJp": "2022-09-29",
+    "frontierEn": "2026-08-19",
+    "pace": 1.389,
     "jpLaunch": "2021-02-24",
     "enLaunch": "2025-06-26",
     "totalJp": 357,
-    "released": 116,
-    "upcoming": 241,
-    "backlogDays": 1424,
+    "released": 120,
+    "upcoming": 237,
+    "backlogDays": 1415,
     "source": "gametora.com/umamusume/gacha/history",
-    "fetched": "2026-08-15"
+    "fetched": "2026-08-23"
   },
   "banners": [
     {"id":"002","type":"C","jp":"2021-02-24","dur":6,"u":[{"n":"Special Week","t":"Original"},{"n":"Silence Suzuka","t":"Original"},{"n":"Tokai Teio","t":"Original"},{"n":"Maruzensky","t":"Original"},{"n":"Oguri Cap","t":"Original"},{"n":"Taiki Shuttle","t":"Original"},{"n":"Mejiro McQueen","t":"Original"},{"n":"Symboli Rudolf","t":"Original"},{"n":"Rice Shower","t":"Original"}],"en":"2025-06-26","ene":"2025-07-03"},
@@ -129,8 +129,8 @@ const DATA = {
     {"id":"115","type":"S","jp":"2022-09-12","dur":8,"u":[{"n":"Silence Suzuka","t":"SSR Speed","r":"SSR","s":"Speed"},{"n":"Smart Falcon","t":"SSR Power","r":"SSR","s":"Power"}],"en":"2026-08-06","ene":"2026-08-14"},
     {"id":"116","type":"C","jp":"2022-09-20","dur":9,"u":[{"n":"Seeking the Pearl","t":"Original"}],"en":"2026-08-13","ene":"2026-08-22"},
     {"id":"117","type":"S","jp":"2022-09-20","dur":9,"u":[{"n":"K.S.Miracle","t":"SR Guts","r":"SR","s":"Guts"},{"n":"Daiichi Ruby","t":"SSR Power","r":"SSR","s":"Power"}],"en":"2026-08-13","ene":"2026-08-22"},
-    {"id":"118","type":"C","jp":"2022-09-29","dur":12,"u":[{"n":"Agnes Digital","t":"Halloween"},{"n":"Meisho Doto","t":"Halloween"}]},
-    {"id":"119","type":"S","jp":"2022-09-29","dur":12,"u":[{"n":"Mejiro Palmer","t":"SSR Stamina","r":"SSR","s":"Stamina"},{"n":"Daitaku Helios","t":"SSR Speed","r":"SSR","s":"Speed"}]},
+    {"id":"118","type":"C","jp":"2022-09-29","dur":12,"u":[{"n":"Agnes Digital","t":"Halloween"},{"n":"Meisho Doto","t":"Halloween"}],"en":"2026-08-19","ene":"2026-08-31"},
+    {"id":"119","type":"S","jp":"2022-09-29","dur":12,"u":[{"n":"Mejiro Palmer","t":"SSR Stamina","r":"SSR","s":"Stamina"},{"n":"Daitaku Helios","t":"SSR Speed","r":"SSR","s":"Speed"}],"en":"2026-08-19","ene":"2026-08-31"},
     {"id":"120","type":"C","jp":"2022-10-11","dur":8,"u":[{"n":"Aston Machan","t":"Original"}]},
     {"id":"121","type":"S","jp":"2022-10-11","dur":8,"u":[{"n":"Fine Motion","t":"SSR Wit","r":"SSR","s":"Wit"},{"n":"Maruzensky","t":"SSR Speed","r":"SSR","s":"Speed"}]},
     {"id":"130","type":"C","jp":"2022-10-17","dur":7,"u":[{"n":"Seeking the Pearl","t":"Original"}],"en":"2025-07-14","ene":"2025-07-17"},
