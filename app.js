@@ -314,11 +314,6 @@ function loadWishlist(){
 }
 function render(){
   renderTiles();
-  document.getElementById('paceval').textContent = pace.toFixed(2) + '×';
-  document.getElementById('pacenote').textContent =
-    pace >= META.pace + 0.06 ? 'เร่งกว่าที่ผ่านมา — ตู้จะเข้าเร็วขึ้น'
-    : pace <= META.pace - 0.06 ? 'ช้ากว่าที่ผ่านมา — ตู้จะเข้าช้าลง'
-    : 'ค่าจากข้อมูลจริง (ค่าเริ่มต้น ' + META.pace.toFixed(2) + '×)';
   document.getElementById('cnt-list').textContent = '(' + visible().length + ')';
   document.getElementById('cnt-wish').textContent = wish.size ? '(' + wish.size + ')' : '';
   if (tab==='list') renderList();
@@ -473,12 +468,10 @@ document.addEventListener('click', e => {
 });
 document.getElementById('q').addEventListener('input', e => { filt.q = e.target.value.trim(); render(); });
 document.getElementById('sort').addEventListener('change', e => { filt.sort = e.target.value; render(); });
-document.getElementById('pace').addEventListener('input', e => { pace = +e.target.value; render(); });
 
 /* ---------- init ---------- */
 document.getElementById('fetched').textContent = fmtDate(TODAY);
 document.getElementById('f-rel').textContent = META.released;
-document.getElementById('pace').value = META.pace;
 loadWishlist();
 loadHash();
 document.getElementById('filters').hidden = false;

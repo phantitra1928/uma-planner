@@ -69,10 +69,6 @@
   .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:560}
   .chip.c-char[aria-pressed="true"]{background:var(--series-char);border-color:var(--series-char)}
   .chip.c-sup[aria-pressed="true"]{background:var(--series-sup);border-color:var(--series-sup)}
-  .slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  input[type=range]{accent-color:var(--accent);width:190px}
-  .paceval{font-variant-numeric:tabular-nums;font-weight:640;min-width:44px}
-
   /* banner cards */
   .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:11px;align-items:start}
   .card{background:var(--surface-1);border:1px solid var(--border);border-left:3px solid var(--series-char);
